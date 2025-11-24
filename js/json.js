@@ -38,7 +38,7 @@ async function populate() {
 populate();
 
 /* STEP 9b: Build out the populateHeader() function */
-function populateHeader() {
+function populateHeader(jsonObj) {
     // Create the H1 element
     
     // Grab the company name from the JSON object and use it for the text node
@@ -54,7 +54,7 @@ function populateHeader() {
     header.appendChild(para);
 };
 /* STEP 10b: Assemble the showTopFlavors() function */
-function showTopFlavors() {
+function showTopFlavors(jsonObj) {
     // STEP 10c: Attache the JSON topFlavors object to a variable
     //let topFlavors = jsonObj.topFlavors;
      const topFlavors = jsonObj.topFlavors;
