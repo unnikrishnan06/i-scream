@@ -44,12 +44,20 @@ function populateHeader() {
     // Grab the company name from the JSON object and use it for the text node
     
     // Inject the complete H1 element into the DOM, inside the HEADER
-    
+     const h1 = document.createElement('h1');
+    h1.textContent = jsonObj.companyName;
+
+    const para = document.createElement('p');
+    para.textContent = `Head Office: ${jsonObj.headOffice} | Established: ${jsonObj.established}`;
+
+    header.appendChild(h1);
+    header.appendChild(para);
 };
 /* STEP 10b: Assemble the showTopFlavors() function */
 function showTopFlavors() {
     // STEP 10c: Attache the JSON topFlavors object to a variable
     //let topFlavors = jsonObj.topFlavors;
+     const topFlavors = jsonObj.topFlavors;
     // STEP 10d: Loop through the topFlavors object
     for (let i = 0; i < topFlavors.length; i ++) {
         // STEP 10e: build HTML elements for the content
@@ -65,7 +73,52 @@ function showTopFlavors() {
         // STEP 10h: Append each of the above HTML elements to the ARTICLE element
         
         // STEP 10i: Append each complete ARTICLE element to the SECTION element
-        
+        const flavour = topFlavors[i];
+
+        const article = document.createElement('article');
+        const h2 = document.createElement('h2');
+        const img = document.createElement('img');
+        const calPara = document.createElement('p');
+        const typePara = document.createElement('p');
+        const ingTitle = document.createElement('h3');
+        const ul = document.createElement('ul');
+
+        h2.textContent = flavour.name;
+
+        // calorie
+        if (flavour.calories < 300) {
+            article.classList.add('low-cal');
+        } else if (flavour.calories <= 400) {
+            article.classList.add('mid-cal');
+        } else {
+            article.classList.add('high-cal');
+        }
+
+        calPara.textContent = `Calories: ${flavour.calories}`;
+
+        typePara.textContent = `Type: ${flavour.type}`;
+        typePara.classList.add('flavour-type');
+
+        img.src = flavour.image;
+        img.alt = flavour.name;
+
+        ingTitle.textContent = 'Ingredients:';
+
+        for (let j = 0; j < flavour.ingredients.length; j++) {
+            const li = document.createElement('li');
+            li.textContent = flavour.ingredients[j];
+            ul.appendChild(li);
+        }
+
+        article.appendChild(img);
+        article.appendChild(h2);
+        article.appendChild(calPara);
+        article.appendChild(typePara);
+        article.appendChild(ingTitle);
+        article.appendChild(ul);
+
+        section.appendChild(article);
+
     };
 };
 // STEP 11: The instructor will edit the JSON file - refresh your page to see the updated content
